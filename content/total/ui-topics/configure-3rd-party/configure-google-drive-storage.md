@@ -8,47 +8,35 @@ description: ""
 keywords: ""
 ---
 
-You have to complete following steps to connect a Google Drive Storage:
+Follow these steps to connect a Google Drive account as a storage.
 
-## Google Drive Configurations
+## Configure Google Cloud
 
-* Create Google account if you don't have one (Google Plus account can be used)
-* (Optional) Install Google Drive application at your PC (see [https://drive.google.com](https://drive.google.com))
-* Go to Google API console: [https://code.google.com/apis/console](https://code.google.com/apis/console)
-* Create a new Project
+1. Sign in to the [Google Cloud Console](https://console.cloud.google.com/) with the Google account that will authorize access to Drive.
+2. Create a Google Cloud project, or select an existing project.
+3. Open **APIs & Services > Library**, find **Google Drive API**, and click **Enable**.
+4. Open **Google Auth Platform**. If prompted, click **Get started** and configure the app:
+   * **Branding**: enter an app name and the required support and contact email addresses.
+   * **Audience**: choose **Internal** only if the app is for users in your Google Workspace organization. Otherwise choose **External** and add the Google account you will connect as a test user while the app is in testing.
+   * **Data Access**: configure the Drive access scopes required by your use of GroupDocs Cloud. Use only the access the integration needs. Google may require verification for some scopes before an external app can be used broadly.
 
-![](/total/images/GoogleDriveCreateProject_1.PNG)
+   See Google's [OAuth consent configuration guide](https://developers.google.com/workspace/guides/configure-oauth-consent) for current details. For an external app left in **Testing**, Google can expire refresh tokens after seven days. For a persistent connection, publish the app and complete any verification Google requires for its scopes. See Google's [OAuth 2.0 documentation](https://developers.google.com/identity/protocols/oauth2) for token behavior.
 
-* In "APIs & Services" menu Enable Google Drive API
+5. In **Google Auth Platform > Clients**, click **Create client**.
+6. Select **Web application**, enter a name, and add this exact URI under **Authorized redirect URIs**:
 
-![](/total/images/GoogleDriveEnableAPIs_2.PNG)
+   `https://dashboard.groupdocs.cloud/storages/googledrive/callback`
 
-![](/total/images/GoogleDriveEnableAPIs_3.PNG)
-
-* Go to Credential options and add information in OAuth consent screen
-
-![](/total/images/GoogleDriveCredential_4.PNG)
-
-* Create "OAuth client ID" API credentials
-
-![](/total/images/GoogleDriveCredential_5.PNG)
-
-* Select Web Application and More options
-* Add https://dashboard.groupdocs.cloud/storages/googledrive/callback to Authorized Redirect URIs
-
-![](/total/images/GoogleDriveCredential_6.PNG)
-
-* Push Create button
+7. Click **Create** and copy the generated **Client ID** and **Client secret**. Keep the secret private.
 
 ## GroupDocs Cloud Configuration
 
-* Open [Dashboard](https://dashboard.groupdocs.cloud)
-* Access the [Storages](https://dashboard.groupdocs.cloud/storages) page
-* Click on the 'Create New Storage' and select [Google Drive Storage](https://dashboard.groupdocs.cloud/storages/googledrive/create)
-* Enter Storage Name (For example: MyGoogleStorage), Client Id and Client secret from the generated Client Id at Google console
-* Push **Generate Refresh Token** button and allow access of our API to your Google Drive files
-* Save Storage
+1. Open the [GroupDocs Cloud Dashboard](https://dashboard.groupdocs.cloud/) and go to [Storages](https://dashboard.groupdocs.cloud/storages).
+2. Click **Create New Storage** and select [Google Drive Storage](https://dashboard.groupdocs.cloud/storages/googledrive/create).
+3. Enter a storage name (for example, `MyGoogleStorage`), then enter the Google **Client ID** and **Client secret**.
+4. Click **Generate Refresh Token** and sign in to the Google account whose Drive you want to connect. Review and allow the requested access.
+5. Save the storage.
 
-Now you can use it by its name in the service API with this account. For example:
+Use the storage by name in your API requests. For example:
 
-https://api.groupdocs.cloud/v2.0/conversion/info?FilePath=testfile.txt&StorageName=MyGoogleStorage
+`https://api.groupdocs.cloud/v2.0/conversion/info?FilePath=testfile.txt&StorageName=MyGoogleStorage`
