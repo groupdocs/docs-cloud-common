@@ -3,7 +3,7 @@ id: "how-to-work-with-api-usage-logs"
 url: "total/how-to-work-with-api-usage-logs"
 title: "How to work with API Usage Logs"
 productName: "GroupDocs.Total Cloud"
-weight: 4
+weight: 5
 description: ""
 keywords: ""
 ---

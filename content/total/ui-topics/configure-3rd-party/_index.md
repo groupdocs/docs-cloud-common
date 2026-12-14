@@ -3,7 +3,7 @@ id: "configure-3rd-party"
 url: "total/configure-3rd-party"
 title: "How to Configure 3rd Party Cloud Storages"
 productName: "GroupDocs.Total Cloud"
-weight: 5
+weight: 6
 description: ""
 keywords: ""
 ---

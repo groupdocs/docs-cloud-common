@@ -24,5 +24,9 @@ You can view the newly created app under the **Applications** page.
 
 ## Get Client Id and Client Secret
 
-1. Each App has its own **Client Id** and **Client Secret**.  
-2. Access the newly create application from the [Applications](https://dashboard.groupdocs.cloud/applications) view to see the keys.
+Each application has its own **Client Id** and **Client Secret**. You use them to authenticate your API requests. Earlier versions of GroupDocs Cloud called them **App SID** and **App Key**.
+
+1. Open the [Applications](https://dashboard.groupdocs.cloud/applications) page and click the name of your application.
+2. Scroll down to the **Client Credentials** section and copy the **Client Id** and **Client Secret**.
+
+For detailed steps with screenshots, see [Getting API Keys (Client Id and Client Secret)]({{< ref "total/ui-topics/getting-api-keys.md" >}}).

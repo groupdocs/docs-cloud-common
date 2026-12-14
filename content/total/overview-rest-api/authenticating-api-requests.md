@@ -50,11 +50,13 @@ The GroupDocs Cloud REST API supports several parts of the OAuth 2.0 protocol an
 The **client_credentials** workflow we use is based on a set of keys (**client_id** and **client_secret**) which are further used to obtain a token (**JWT Token**).
 
 The basic concept and how it works is described in the next image:\
-![](total/images/ProtectingAPIs.png)
+![](/total/images/ProtectingAPIs.png)
 
 ## Applications
 
-To access the REST API using JWT Token, you need to [create an application]({{< ref "total/ui-topics/creating-and-managing-application.md" >}}). To register new applications, login into the [Dashboard Developer](https://dashboard.groupdocs.cloud) site using your GroupDocs Account, and go to the [Applicaitons](https://dashboard.groupdocs.cloud/applications) view. Once you create a new application, we will issue a **client_id** and **client_secret** that you can use to obtain an JWT Token in order to authenticate your REST API calls. (You can generate new secrets for your Applications, but make sure you update it when issuing new access tokens using those credentials.)
+To access the REST API using JWT Token, you need to [create an application]({{< ref "total/ui-topics/creating-and-managing-application.md" >}}). To register new applications, login into the [Dashboard Developer](https://dashboard.groupdocs.cloud) site using your GroupDocs Account, and go to the [Applications](https://dashboard.groupdocs.cloud/applications) view. Once you create a new application, we will issue a **client_id** and **client_secret** that you can use to obtain an JWT Token in order to authenticate your REST API calls. (You can generate new secrets for your Applications, but make sure you update it when issuing new access tokens using those credentials.)
+
+Every account already has a default application named **First App**, so you can start with its keys. To find them in the Dashboard, see [Getting API Keys (Client Id and Client Secret)]({{< ref "total/ui-topics/getting-api-keys.md" >}}). In SDKs and older samples, these values can appear under their former names, **App SID** and **App Key**.
 
 ## Get JWT Access Token
 

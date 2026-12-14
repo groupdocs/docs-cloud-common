@@ -3,7 +3,7 @@ id: "how-to-work-with-files-and-storage"
 url: "total/how-to-work-with-files-and-storage"
 title: "How to work with Files and Storage"
 productName: "GroupDocs.Total Cloud"
-weight: 3
+weight: 4
 description: ""
 keywords: ""
 ---
